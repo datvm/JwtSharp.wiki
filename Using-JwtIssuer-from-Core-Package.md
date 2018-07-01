@@ -36,5 +36,17 @@ This is the desired overload for quick usage. Simply put the string pairs next t
 ```
 
 
-## Using a `Claim` array:
+## Using a `Claim` Collection:
 
+Alternatively, you can simply put in all the `Claim`s:
+
+```
+            var token = jwtIssuer.IssueToken(new Claim[]
+            {
+                new Claim("username", "some-user"),
+                new Claim("role", "admin"),
+                new Claim("email", "email@example.com"),
+            });
+```
+
+You can also use `KeyValuePair<string, string>` instead.
