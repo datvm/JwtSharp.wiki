@@ -50,3 +50,21 @@ Alternatively, you can simply put in all the `Claim`s:
 ```
 
 You can also use `KeyValuePair<string, string>` instead.
+
+# Read a JWT Token
+
+With the same `JwtIssuer`, you can read a JWT string token using `ReadToken` method:
+
+`var decodedToken = jwtIssuer.ReadToken(token);`
+
+**IMPORTANT**: This method does *NOT* validate a token with Signing Certificate.
+
+# Validate a JWT Token
+
+To validate (and get the `ClaimsPrincipal`) from a token, use `GetPrincipal` method instead:
+
+```
+            var principal = jwtIssuer.GetPrincipal(token);
+            if (!principal.Identity.IsAuthenticated) { throw new Exception("Unauthorized!"); }
+            if (!principal.Claims.Any(q => q.Type == "admin" && q.Value == "True")) { throw new Exception("Forbidden!"); }
+```
