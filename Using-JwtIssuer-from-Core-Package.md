@@ -1,0 +1,40 @@
+# Instantiate and Options
+
+You can instantiate a JwtIssuer with options by using a builder, or create new `JwtIssuerOptions` object by yourself.
+
+```            
+            var jwtIssuer = new JwtIssuer(options =>
+            {
+                options.Audience = "Your Audience";
+                options.Issuer = "Your Issuer";
+                options.SecurityKey = "YOUR SECURITY KEY";
+
+                // If you want to have expiration time, set the number of second
+                // Default is null, meaning the token will never be expired
+                options.ExpireSeconds = 1800;
+
+                // Optionally choose Hash Algorithm
+                // Default is SecurityAlgorithms.HmacSha256
+                options.SecurityAlgorithm = SecurityAlgorithms.Sha512;
+            });
+```
+
+# Issuing tokens
+
+Use the overloads of `IssueToken` to generate JWT tokens:
+
+## Using `string` pairs:
+
+This is the desired overload for quick usage. Simply put the string pairs next to each other (n-th token will have 2n-th string as Type and 2n+1-th string as Value):
+
+```
+            var token = jwtIssuer.IssueToken(
+                "username", "some-user",
+                "role", "admin",
+                "email", "email@example.com"
+            );
+```
+
+
+## Using a `Claim` array:
+
