@@ -20,4 +20,4 @@ Or if you use a specific platform (ASP.NET Core or ASP.NET Web API 2), you can j
 
 You can check from the Demo project for the full demo: https://github.com/datvm/JwtSharp/tree/master/Demo
 
-Check the other Wiki article for usage.
+Check the other Wiki articles for usage.
