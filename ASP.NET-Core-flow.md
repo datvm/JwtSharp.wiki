@@ -68,3 +68,60 @@ Don't forget to register the Authentication middleware in your `Configure` metho
             // Other code
         }
 ```
+
+# Issuing Token
+
+In your `Controller`, issue the token using `JwtIssuer` instance from the DI. In real cases, you will need to check with your database for real credential checking and issue the Claims that you want.
+
+![](https://i.imgur.com/dB2QHmK.png)
+
+```
+        private readonly JwtIssuer jwtIssuer;
+
+        public TestController(JwtIssuer jwtIssuer)
+        {
+            this.jwtIssuer = jwtIssuer;
+        }
+
+        [HttpGet, Route("token")]
+        public IActionResult RequestToken(string username, string password)
+        {
+            // Note: this is for testing only, not for production!
+            // Assume all usernames are valid and password should be password
+            if (password == "password")
+            {
+                var token = this.jwtIssuer.IssueToken(
+                    "id", username,
+                    "username", username,
+                    "loggedInAt", DateTime.UtcNow.ToString("o"),
+                    "isAdmin", (username == "admin").ToString()
+                );
+
+                return this.Ok(new
+                {
+                    Token = token,
+                });
+            }
+            else
+            {
+                return this.BadRequest(new
+                {
+                    Error = "Incorrect Username or Password",
+                });
+            }
+        }
+```
+
+# Authorized Action
+
+Simply use the normal ASP.NET Core Authentication `AuthorizeAttribute` on the methods you desire. In the following example, `/authorized` can only be access when the 
+
+```
+        [Authorize]
+        [HttpGet, Route("authorized")]
+        public IEnumerable<KeyValuePair<string, string>> Authorized()
+        {
+            return this.User.Claims
+                .Select(q => new KeyValuePair<string, string>(q.Type, q.Value));
+        }
+```
