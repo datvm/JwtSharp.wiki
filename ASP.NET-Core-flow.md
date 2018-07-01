@@ -130,9 +130,9 @@ Simply use the normal ASP.NET Core Authentication `AuthorizeAttribute` on the me
         }
 ```
 
-## With specified Claims
+## With specific Claims
 
-Use the `Policy` by ASP.NET Core Authentication for the specified case (for example, Admin-only area, role-based):
+Use the `Policy` by ASP.NET Core Authentication for the specific case (for example, Admin-only area, role-based):
 
 ### Define Policies in Startup
 
