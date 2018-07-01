@@ -114,12 +114,46 @@ In your `Controller`, issue the token using `JwtIssuer` instance from the DI. In
 
 # Authorized Action
 
-Simply use the normal ASP.NET Core Authentication `AuthorizeAttribute` on the methods you desire. In the following example, `/authorized` can only be access when the 
+## For all users
+
+Simply use the normal ASP.NET Core Authentication `AuthorizeAttribute` on the methods you desire. In the following example, `/authorized` can only be access when there is `Bearer Token` in the `Authorization` header. A request without valid JWT Bearer token is met with `401 Unauthorized` response.
+
+![](https://i.imgur.com/BlIS2bs.png)
 
 ```
         [Authorize]
         [HttpGet, Route("authorized")]
         public IEnumerable<KeyValuePair<string, string>> Authorized()
+        {
+            return this.User.Claims
+                .Select(q => new KeyValuePair<string, string>(q.Type, q.Value));
+        }
+```
+
+## With specified Claims
+
+Use the `Policy` by ASP.NET Core Authentication for the specified case (for example, Admin-only area, role-based):
+
+### Define Policies in Startup
+
+```
+            // Add Policy for admin only
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("AdminOnly", policy => policy.RequireClaim("isAdmin", "true", "True"));
+            });
+```
+
+### Apply to Action
+
+Use `AuthorizeAttribute` with `Policy` property to limit an `Action` or `Controller`. In the following example, `/admin` can only be accessed when the Bearer Token has `isAdmin` Claim (and its value is `"true"` or `"True"`) in it.
+
+![](https://i.imgur.com/8luQy6M.png)
+
+```
+        [Authorize(Policy = "AdminOnly")]
+        [HttpGet, Route("admin")]
+        public IEnumerable<KeyValuePair<string, string>> AdminOnly()
         {
             return this.User.Claims
                 .Select(q => new KeyValuePair<string, string>(q.Type, q.Value));
