@@ -51,6 +51,19 @@ Alternatively, you can simply put in all the `Claim`s:
 
 You can also use `KeyValuePair<string, string>` instead.
 
+## Custom Expiration Time
+
+Since `v1.1`, you can also specify expiration time instead of the default set (you can set it to `null` for never expired token:
+
+```
+            var token = jwtIssuer.IssueToken(new Claim[]
+            {
+                new Claim("username", "some-user"),
+                new Claim("role", "admin"),
+                new Claim("email", "email@example.com"),
+            }, DateTime.UtcNow.AddDays(3));
+```
+
 # Read a JWT Token
 
 With the same `JwtIssuer`, you can read a JWT string token using `ReadToken` method:
